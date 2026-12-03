@@ -8,11 +8,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-@CrossOrigin (origins = {"*"})
+@CrossOrigin(origins = {"*"})
 @RestController
-@RequestMapping
-public class FraseController {
-    @Autowired
+@RequestMapping("/api/v1/frases")
+
+public class FraseController {    @Autowired
     private FraseService service;
 
     @GetMapping("/frase")

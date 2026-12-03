@@ -16,10 +16,10 @@ import java.io.Serializable;
 public class Frase implements Serializable{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "idFrase", nullable = false)
+    @Column(name = "id_frase", nullable = false)
     private Long idFrase;
-    @Column(name = "textoFrase", length = 500, nullable = false)
+    @Column(name = "texto_frase", length = 500, nullable = false)
     private String textoFrase;
-    @Column(name = "autorFrase", length = 150, nullable = false)
+    @Column(name = "autor_frase", length = 150, nullable = false)
     private String autorFrase;
 }
