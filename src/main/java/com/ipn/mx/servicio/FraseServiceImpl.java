@@ -1,8 +1,8 @@
 package com.ipn.mx.servicio;
 
 import com.ipn.mx.modelo.dao.FraseDAO;
+import com.ipn.mx.modelo.dto.FraseDTO;
 import com.ipn.mx.modelo.entidades.Frase;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,8 +11,12 @@ import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class FraseServiceImpl implements FraseService {
-    @Autowired
-    private FraseDAO dao;
+
+    private final FraseDAO dao;
+
+    public FraseServiceImpl(FraseDAO dao) {
+        this.dao = dao;
+    }
 
     @Override
     @Transactional(readOnly = true)
@@ -28,8 +32,24 @@ public class FraseServiceImpl implements FraseService {
 
     @Override
     @Transactional
-    public Frase save(Frase frase) {
+    public Frase crear(FraseDTO dto) {
+        Frase frase = Frase.builder()
+                .textoFrase(dto.textoFrase())
+                .autorFrase(dto.autorFrase())
+                .build();
         return dao.save(frase);
+    }
+
+    @Override
+    @Transactional
+    public Frase actualizar(Long id, FraseDTO dto) {
+        Frase existente = dao.findById(id).orElse(null);
+        if (existente == null) {
+            return null;
+        }
+        existente.setTextoFrase(dto.textoFrase());
+        existente.setAutorFrase(dto.autorFrase());
+        return dao.save(existente);
     }
 
     @Override
